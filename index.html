@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>चांडक हॉस्पिटल (Chandak Hospital) - मुरुड, लातूर</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Top Language & Compliance Bar -->
+    <div class="bg-sky-900 text-white text-xs py-2 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <span id="compliance-banner">
+                <i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i>
+                महाराष्ट्र शासन नियमांनुसार (2026) पारदर्शक दरफलक व रुग्णांचे हक्क प्रदर्शित केलेले आहेत.
+            </span>
+            <div class="flex gap-2">
+                <button onclick="setLang('mr')" id="btn-mr" class="px-2.5 py-1 rounded bg-sky-500 font-semibold text-white">मराठी</button>
+                <button onclick="setLang('hi')" id="btn-hi" class="px-2.5 py-1 rounded bg-sky-800 text-sky-100 hover:bg-sky-600">हिंदी</button>
+                <button onclick="setLang('en')" id="btn-en" class="px-2.5 py-1 rounded bg-sky-800 text-sky-100 hover:bg-sky-600">English</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-sky-600 text-white rounded-lg flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-hospital"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-sky-900" id="hosp-name">चांडक हॉस्पिटल</h1>
+                    <p class="text-xs text-slate-500" id="hosp-sub">अस्थिरोग व मल्टिस्पेशालिटी रुग्णालय, मुरुड (लातूर)</p>
+                </div>
+            </div>
+            <a href="#rates" class="hidden md:inline-block bg-sky-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-sky-700 transition" id="nav-rate-btn">
+                दरफलक पहा (Rate Card)
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-sky-800 to-sky-600 text-white py-12 px-4">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <span class="inline-block bg-sky-500/40 text-sky-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                    ★ 4.2 Google Rating | 24x7 Emergency
+                </span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 leading-tight" id="hero-title">
+                    आपल्या आरोग्याची काळजी, पूर्ण पारदर्शकतेसह!
+                </h2>
+                <p class="text-sky-100 mb-6 text-sm md:text-base" id="hero-desc">
+                    जैन मंदिराजवळ, लातूर रोड, मुरुड. व्हीलचेअर सुविधा, X-Ray, आपत्कालीन उपचार आणि सर्व तज्ज्ञ डॉक्टर एकाच छताखाली.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#rates" class="bg-white text-sky-800 px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-slate-100 transition shadow">
+                        <i class="fa-solid fa-file-invoice mr-1"></i> <span id="hero-btn-rates">शासकीय दरपत्रक पहा</span>
+                    </a>
+                    <a href="https://wa.me/919999999999?text=नमस्कार,%20मला%20चांडक%20हॉस्पिटलमध्ये%20अपॉइंटमेंट%20हवी%20आहे." target="_blank" class="bg-emerald-500 text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-emerald-600 transition shadow">
+                        <i class="fa-brands fa-whatsapp mr-1"></i> <span id="hero-btn-wa">अपॉइंटमेंट घ्या</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hidden md:block">
+                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80" alt="Hospital Care" class="rounded-xl shadow-lg border-4 border-white/20 object-cover h-72 w-full">
+            </div>
+        </div>
+    </section>
+
+    <!-- Visiting Doctors Section -->
+    <section class="max-w-6xl mx-auto px-4 py-12">
+        <h3 class="text-2xl font-bold text-slate-800 mb-2" id="doc-heading">भेट देणारे तज्ज्ञ डॉक्टर</h3>
+        <p class="text-sm text-slate-500 mb-6" id="doc-sub">कृपया येण्यापूर्वी फोन करून वेळेची खात्री करून घ्यावी.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="doctors-grid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Mandatory Rate Card Section -->
+    <section id="rates" class="bg-white py-12 px-4 border-t border-slate-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-3">
+                <div>
+                    <h3 class="text-2xl font-bold text-sky-900" id="rate-heading">अधिकृत दरफलक (Standard Rate Card)</h3>
+                    <p class="text-sm text-slate-500" id="rate-sub">महाराष्ट्र क्लिनिकल एस्टॅब्लिशमेंट व नर्सिंग होम नियमांनुसार (नमुना दरपत्रक - डेमो)</p>
+                </div>
+                <span class="bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1.5 rounded-lg border border-amber-300" id="rate-updated">
+                    अद्ययावत दिनांक: २२ डिसेंबर २०२६
+                </span>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead class="bg-sky-50 text-sky-900">
+                        <tr>
+                            <th class="p-3.5 border-b font-semibold" id="th-service">सेवा / उपचार (Service)</th>
+                            <th class="p-3.5 border-b font-semibold" id="th-cat">प्रकार (Category)</th>
+                            <th class="p-3.5 border-b font-semibold text-right" id="th-rate">दर (रुपये ₹)</th>
+                            <th class="p-3.5 border-b font-semibold" id="th-note">टीप (Remarks)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rate-table-body" class="divide-y divide-slate-100">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-400 mt-3 italic" id="demo-disclaimer">
+                * टीप: हे डेमो वेबसाईटसाठी वापरलेले अंदाजित दर आहेत. अंतिम व अचूक दर हॉस्पिटल प्रशासनाच्या मंजुरीनंतर अपडेट केले जातील.
+            </p>
+        </div>
+    </section>
+
+    <!-- Patient Rights Banner -->
+    <section class="max-w-6xl mx-auto px-4 py-10">
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-6">
+            <h4 class="font-bold text-sky-900 mb-3" id="rights-title">
+                <i class="fa-solid fa-scale-balanced mr-2"></i> रुग्णांचे महत्त्वाचे हक्क (Patient Rights)
+            </h4>
+            <ul class="grid sm:grid-cols-2 gap-2 text-sm text-slate-700 list-disc pl-5" id="rights-list">
+                <!-- Populated by JS -->
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer / Address -->
+    <footer class="bg-slate-900 text-slate-300 py-8 px-4 text-sm">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
+            <div>
+                <h5 class="text-white font-bold text-lg mb-2" id="footer-name">चांडक हॉस्पिटल</h5>
+                <p id="footer-addr"><i class="fa-solid fa-location-dot text-sky-400 mr-2"></i> लातूर-बटाई रोड, जैन मंदिराजवळ, मुरुड, जि. लातूर - 413510, महाराष्ट्र</p>
+                <p class="mt-2"><i class="fa-solid fa-wheelchair text-sky-400 mr-2"></i> <span id="footer-access">व्हीलचेअर पार्किंग आणि प्रवेशद्वार उपलब्ध</span></p>
+            </div>
+            <div class="md:text-right flex flex-col justify-center">
+                <p class="text-slate-400 text-xs">Demo Website designed for Chandak Hospital</p>
+                <p class="text-slate-500 text-xs mt-1">© 2026 All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const content = {
+            mr: {
+                compliance: "महाराष्ट्र शासन नियमांनुसार (2026) पारदर्शक दरफलक व रुग्णांचे हक्क प्रदर्शित केलेले आहेत.",
+                hospName: "चांडक हॉस्पिटल",
+                hospSub: "अस्थिरोग व मल्टिस्पेशालिटी रुग्णालय, मुरुड (लातूर)",
+                navRateBtn: "दरफलक पहा (Rate Card)",
+                heroTitle: "आपल्या आरोग्याची काळजी, पूर्ण पारदर्शकतेसह!",
+                heroDesc: "जैन मंदिराजवळ, लातूर रोड, मुरुड. व्हीलचेअर सुविधा, X-Ray, आपत्कालीन उपचार आणि सर्व तज्ज्ञ डॉक्टर एकाच छताखाली.",
+                heroBtnRates: "शासकीय दरपत्रक पहा",
+                heroBtnWa: "अपॉइंटमेंट घ्या",
+                docHeading: "भेट देणारे तज्ज्ञ डॉक्टर",
+                docSub: "कृपया येण्यापूर्वी फोन करून वेळेची खात्री करून घ्यावी.",
+                rateHeading: "अधिकृत दरफलक (Standard Rate Card)",
+                rateSub: "महाराष्ट्र क्लिनिकल एस्टॅब्लिशमेंट व नर्सिंग होम नियमांनुसार (नमुना दरपत्रक - डेमो)",
+                rateUpdated: "अद्ययावत दिनांक: २२ डिसेंबर २०२६",
+                thService: "सेवा / उपचार", thCat: "प्रकार", thRate: "दर (₹)", thNote: "टीप",
+                disclaimer: "* टीप: हे डेमो वेबसाईटसाठी वापरलेले अंदाजित दर आहेत. अंतिम व अचूक दर हॉस्पिटल प्रशासनाच्या मंजुरीनंतर अपडेट केले जातील.",
+                rightsTitle: "रुग्णांचे महत्त्वाचे हक्क (Patient Rights)",
+                footerAddr: "लातूर-बटाई रोड, जैन मंदिराजवळ, मुरुड, जि. लातूर - 413510, महाराष्ट्र",
+                footerAccess: "व्हीलचेअर पार्किंग आणि प्रवेशद्वार उपलब्ध",
+                doctors: [
+                    { name: "डॉ. हनुमंतदास चांडक", role: "अस्थिरोग तज्ज्ञ (Orthopaedic Surgeon)", time: "नियमित OPD: स. ९ ते दु. २ / सं. ५ ते ८" },
+                    { name: "डॉ. कृष्णकांत कदम", role: "MD Medicine (मधुमेह, दमा, हृदयरोग)", time: "दर बुधवारी: दु. २ ते ४" },
+                    { name: "डॉ. जी. बी. पडोळ", role: "MS General Surg (हर्निया, मुतखडा)", time: "दर रविवारी: स. ११ ते २" },
+                    { name: "डॉ. यु. केळगावकर", role: "MS ENT (कान, नाक, घसा तज्ज्ञ)", time: "दर रविवारी: स. ११ ते २" },
+                    { name: "डॉ. शिवप्रसाद मुंदडा", role: "MD, DNB (बालरोग तज्ज्ञ)", time: "दर शनिवारी: दु. २ ते ५" },
+                    { name: "डॉ. संतोष पतंगे", role: "BDS (दंतरोग तज्ज्ञ)", time: "नियमित उपलब्ध" }
+                ],
+                rates: [
+                    ["सामान्य तपासणी (General OPD)", "ओपीडी", "₹ 200", "पहिले व्हिजिट"],
+                    ["तज्ज्ञ डॉक्टर तपासणी (Specialist OPD)", "ओपीडी", "₹ 400", "भेट देणारे तज्ज्ञ"],
+                    ["X-Ray (डिजिटल / सामान्य)", "तपासणी", "₹ 350 - ₹ 500", "भागानुसार"],
+                    ["इंजेक्शन / ड्रेसिंग (लहान)", "प्रक्रिया", "₹ 150", "साहित्यासह वेगळे"],
+                    ["ईसीजी (ECG)", "तपासणी", "₹ 250", "तात्काळ रिपोर्ट"],
+                    ["जनरल वॉर्ड बेड (प्रति दिन)", "भर्ती (IPD)", "₹ 800", "औषधे वगळून"],
+                    ["स्पेशल रूम (AC / Non-AC)", "भर्ती (IPD)", "₹ 1,500 - ₹ 2,500", "प्रति दिन"]
+                ],
+                rights: [
+                    "उपचारापूर्वी अपेक्षित खर्चाची लेखी माहिती मिळवण्याचा अधिकार.",
+                    "सर्व बिलांची सविस्तर प्रत (Itemised Bill) मिळवण्याचा अधिकार.",
+                    "डिस्चार्ज समरी आणि तपासणी रिपोर्ट्सच्या प्रती मिळवण्याचा अधिकार.",
+                    "दुसऱ्या डॉक्टरांचे मत (Second Opinion) घेण्याचे स्वातंत्र्य."
+                ]
+            },
+            hi: {
+                compliance: "महाराष्ट्र सरकार के नियमों (2026) के अनुसार पारदर्शी दर सूची व रोगी अधिकार प्रदर्शित हैं।",
+                hospName: "चांडक हॉस्पिटल",
+                hospSub: "अस्थिरोग एवं मल्टीस्पेशलिटी अस्पताल, मुरुड (लातूर)",
+                navRateBtn: "दर सूची देखें (Rate Card)",
+                heroTitle: "आपके स्वास्थ्य की देखभाल, पूरी पारदर्शिता के साथ!",
+                heroDesc: "जैन मंदिर के पास, लातूर रोड, मुरुड। व्हीलचेयर सुविधा, एक्स-रे, आपातकालीन उपचार और सभी विशेषज्ञ डॉक्टर एक ही छत के नीचे।",
+                heroBtnRates: "सरकारी दर सूची देखें",
+                heroBtnWa: "अपॉइंटमेंट लें",
+                docHeading: "आने वाले विशेषज्ञ डॉक्टर",
+                docSub: "कृपया आने से पहले फोन करके समय की पुष्टि करें।",
+                rateHeading: "आधिकारिक दर सूची (Standard Rate Card)",
+                rateSub: "महाराष्ट्र क्लिनिकल एस्टैब्लिशमेंट नियमों के अनुसार (डेमो दर सूची)",
+                rateUpdated: "अद्यतन तिथि: २२ दिसंबर २०२६",
+                thService: "सेवा / उपचार", thCat: "श्रेणी", thRate: "दर (₹)", thNote: "टिप्पणी",
+                disclaimer: "* नोट: ये डेमो वेबसाइट के लिए अनुमानित दरें हैं। अंतिम दरें अस्पताल प्रशासन द्वारा अपडेट की जाएंगी।",
+                rightsTitle: "रोगियों के प्रमुख अधिकार (Patient Rights)",
+                footerAddr: "लातूर-बटाई रोड, जैन मंदिर के पास, मुरुड, जिला लातूर - 413510, महाराष्ट्र",
+                footerAccess: "व्हीलचेयर पार्किंग और प्रवेश द्वार उपलब्ध",
+                doctors: [
+                    { name: "डॉ. हनुमंतदास चांडक", role: "हड्डी रोग विशेषज्ञ (Orthopaedic Surgeon)", time: "नियमित OPD: सुबह ९ से २ / शाम ५ से ८" },
+                    { name: "डॉ. कृष्णकांत कदम", role: "MD Medicine (मधुमेह, दमा, हृदय रोग)", time: "हर बुधवार: दोपहर २ से ४" },
+                    { name: "डॉ. जी. बी. पडोळ", role: "MS General Surg (हर्निया, पथरी)", time: "हर रविवार: सुबह ११ से २" },
+                    { name: "डॉ. यु. केळगावकर", role: "MS ENT (कान, नाक, गला विशेषज्ञ)", time: "हर रविवार: सुबह ११ से २" },
+                    { name: "डॉ. शिवप्रसाद मुंदडा", role: "MD, DNB (बाल रोग विशेषज्ञ)", time: "हर शनिवार: दोपहर २ से ५" },
+                    { name: "डॉ. संतोष पतंगे", role: "BDS (दंत रोग विशेषज्ञ)", time: "नियमित उपलब्ध" }
+                ],
+                rates: [
+                    ["सामान्य जांच (General OPD)", "ओपीडी", "₹ 200", "पहली विजिट"],
+                    ["विशेषज्ञ जांच (Specialist OPD)", "ओपीडी", "₹ 400", "विजिटिंग डॉक्टर"],
+                    ["X-Ray (सामान्य)", "जांच", "₹ 350 - ₹ 500", "अंग के अनुसार"],
+                    ["इंजेक्शन / ड्रेसिंग (छोटी)", "प्रक्रिया", "₹ 150", "सामग्री अतिरिक्त"],
+                    ["ईसीजी (ECG)", "जांच", "₹ 250", "तुरंत रिपोर्ट"],
+                    ["जनरल वार्ड बेड (प्रति दिन)", "भर्ती (IPD)", "₹ 800", "दवाइयाँ छोड़कर"],
+                    ["स्पेशल रूम (AC / Non-AC)", "भर्ती (IPD)", "₹ 1,500 - ₹ 2,500", "प्रति दिन"]
+                ],
+                rights: [
+                    "इलाज से पहले अनुमानित खर्च की लिखित जानकारी का अधिकार।",
+                    "सभी बिलों की विस्तृत प्रति (Itemised Bill) पाने का अधिकार।",
+                    "डिस्चार्ज समरी और जांच रिपोर्ट पाने का अधिकार।",
+                    "दूसरे डॉक्टर की राय (Second Opinion) लेने की स्वतंत्रता।"
+                ]
+            },
+            en: {
+                compliance: "Transparent rate card & patient rights displayed as per Maharashtra Govt. Rules (2026).",
+                hospName: "Chandak Hospital",
+                hospSub: "Orthopaedic & Multispeciality Hospital, Murud (Latur)",
+                navRateBtn: "View Rate Card",
+                heroTitle: "Compassionate Care with Complete Transparency!",
+                heroDesc: "Near Jain Mandir, Latur Road, Murud. Wheelchair accessible, X-Ray, emergency care, and visiting specialists under one roof.",
+                heroBtnRates: "View Official Rates",
+                heroBtnWa: "Book Appointment",
+                docHeading: "Visiting Specialist Doctors",
+                docSub: "Please call ahead to confirm doctor availability.",
+                rateHeading: "Official Rate Card (Standard Charges)",
+                rateSub: "In compliance with Maharashtra Clinical Establishments Rules (Demo List)",
+                rateUpdated: "Last Updated: 22 Dec 2026",
+                thService: "Service / Procedure", thCat: "Category", thRate: "Rate (₹)", thNote: "Remarks",
+                disclaimer: "* Note: These are sample rates for demo purposes. Actual rates will be updated by hospital management.",
+                rightsTitle: "Key Patient Rights",
+                footerAddr: "Latur-Batai Road, Near Jain Mandir, Murud, Dist. Latur - 413510, Maharashtra",
+                footerAccess: "Wheelchair accessible parking & entrance",
+                doctors: [
+                    { name: "Dr. Hanumandas Chandak", role: "Orthopaedic Surgeon", time: "Regular OPD: 9 AM - 2 PM / 5 PM - 8 PM" },
+                    { name: "Dr. Krishnakant Kadam", role: "MD Medicine (Diabetes, Asthma, Cardiac)", time: "Every Wednesday: 2 PM - 4 PM" },
+                    { name: "Dr. G. B. Padol", role: "MS General Surgery (Hernia, Stones)", time: "Every Sunday: 11 AM - 2 PM" },
+                    { name: "Dr. U. Kelgaonkar", role: "MS ENT Specialist", time: "Every Sunday: 11 AM - 2 PM" },
+                    { name: "Dr. Shivprasad Mundada", role: "MD, DNB (Pediatrics)", time: "Every Saturday: 2 PM - 5 PM" },
+                    { name: "Dr. Santosh Patange", role: "BDS (Dental Surgeon)", time: "Regularly Available" }
+                ],
+                rates: [
+                    ["General Consultation (OPD)", "OPD", "₹ 200", "First visit"],
+                    ["Specialist Consultation (OPD)", "OPD", "₹ 400", "Visiting specialist"],
+                    ["X-Ray (Standard)", "Diagnostics", "₹ 350 - ₹ 500", "Per view/area"],
+                    ["Injection / Minor Dressing", "Procedure", "₹ 150", "Consumables extra"],
+                    ["ECG", "Diagnostics", "₹ 250", "Instant report"],
+                    ["General Ward Bed (Per Day)", "IPD", "₹ 800", "Excl. medicines"],
+                    ["Special Room (AC / Non-AC)", "IPD", "₹ 1,500 - ₹ 2,500", "Per day"]
+                ],
+                rights: [
+                    "Right to know the estimated cost of treatment in advance.",
+                    "Right to receive a detailed itemised bill for all charges.",
+                    "Right to access medical records, reports, and discharge summary.",
+                    "Right to seek a second medical opinion."
+                ]
+            }
+        };
+
+        function setLang(lang) {
+            const d = content[lang];
+            document.getElementById('compliance-banner').innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> ${d.compliance}`;
+            document.getElementById('hosp-name').innerText = d.hospName;
+            document.getElementById('hosp-sub').innerText = d.hospSub;
+            document.getElementById('nav-rate-btn').innerText = d.navRateBtn;
+            document.getElementById('hero-title').innerText = d.heroTitle;
+            document.getElementById('hero-desc').innerText = d.heroDesc;
+            document.getElementById('hero-btn-rates').innerText = d.heroBtnRates;
+            document.getElementById('hero-btn-wa').innerText = d.heroBtnWa;
+            document.getElementById('doc-heading').innerText = d.docHeading;
+            document.getElementById('doc-sub').innerText = d.docSub;
+            document.getElementById('rate-heading').innerText = d.rateHeading;
+            document.getElementById('rate-sub').innerText = d.rateSub;
+            document.getElementById('rate-updated').innerText = d.rateUpdated;
+            document.getElementById('th-service').innerText = d.thService;
+            document.getElementById('th-cat').innerText = d.thCat;
+            document.getElementById('th-rate').innerText = d.thRate;
+            document.getElementById('th-note').innerText = d.thNote;
+            document.getElementById('demo-disclaimer').innerText = d.disclaimer;
+            document.getElementById('rights-title').innerHTML = `<i class="fa-solid fa-scale-balanced mr-2"></i> ${d.rightsTitle}`;
+            document.getElementById('footer-name').innerText = d.hospName;
+            document.getElementById('footer-addr').innerHTML = `<i class="fa-solid fa-location-dot text-sky-400 mr-2"></i> ${d.footerAddr}`;
+            document.getElementById('footer-access').innerText = d.footerAccess;
+
+            // Update Doctors
+            document.getElementById('doctors-grid').innerHTML = d.doctors.map(doc => `
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 bg-sky-100 text-sky-700 rounded-full flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">${doc.name}</h4>
+                            <p class="text-xs text-sky-700 font-medium">${doc.role}</p>
+                            <p class="text-xs text-slate-500 mt-1"><i class="fa-regular fa-clock mr-1"></i> ${doc.time}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update Rates
+            document.getElementById('rate-table-body').innerHTML = d.rates.map(r => `
+                <tr class="hover:bg-slate-50">
+                    <td class="p-3.5 font-medium text-slate-800">${r[0]}</td>
+                    <td class="p-3.5"><span class="bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded">${r[1]}</span></td>
+                    <td class="p-3.5 text-right font-bold text-sky-700">${r[2]}</td>
+                    <td class="p-3.5 text-slate-500 text-xs">${r[3]}</td>
+                </tr>
+            `).join('');
+
+            // Update Rights
+            document.getElementById('rights-list').innerHTML = d.rights.map(item => `<li>${item}</li>`).join('');
+
+            // Button styles
+            ['mr', 'hi', 'en'].forEach(l => {
+                const btn = document.getElementById('btn-' + l);
+                if (l === lang) {
+                    btn.className = "px-2.5 py-1 rounded bg-sky-500 font-semibold text-white";
+                } else {
+                    btn.className = "px-2.5 py-1 rounded bg-sky-800 text-sky-100 hover:bg-sky-600";
+                }
+            });
+        }
+
+        // Default Marathi
+        setLang('mr');
+    </script>
+</body>
+</html>
